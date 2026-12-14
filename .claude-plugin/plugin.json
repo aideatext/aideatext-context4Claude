@@ -1,7 +1,7 @@
 {
   "name": "context-tutor",
   "displayName": "conText · Tutor socrático",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Tutor socrático de conText para personas adultas de cualquier nivel: ayuda a pensar el propio material (apuntes, PDF, texto, diagrama u objeto cotidiano) con una pregunta a la vez, y arma el grafo de ideas distinguiendo qué vino del material, qué pensó la persona y qué introdujo el tutor.",
   "author": {
     "name": "AIdeaText",

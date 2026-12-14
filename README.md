@@ -22,20 +22,13 @@ By default, **adults (18 or older) at any educational level**: undergraduate and
 teachers, researchers, professionals, and self-learners. The tutor adapts its language for a minor
 only when the person says so explicitly.
 
-## Contents
+## What it does with your data
 
-- The plugin manifest, in the `.claude-plugin` folder.
-- [The tutor-socratico skill](skills/tutor-socratico/SKILL.md): the conText method as a skill.
-- The plugin icon, shown at the top of this page.
+Nothing outside the conversation. conText for Claude is a set of instructions for Claude, nothing
+more: it does not connect to any other service and does not keep anything you share. The graph of
+ideas lives only in the conversation, and Claude draws it as a diagram when you ask for it.
 
-## What it runs, sends and stores
-
-Nothing outside the conversation. The plugin is a single skill made of instructions: it has no
-commands, hooks, scripts, MCP servers or executables, it makes no network requests, and it does not
-read, write or keep any file or personal data. The graph of ideas lives only in the conversation,
-and Claude draws it as a Mermaid diagram when you ask for it.
-
-The conText web app is a separate product by [AIdeaText](https://context.aideatext.ai).
+conText is also a web app by AIdeaText.
 
 ## License
 
