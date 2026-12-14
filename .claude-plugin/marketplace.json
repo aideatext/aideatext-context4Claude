@@ -4,6 +4,9 @@
     "name": "AIdeaText",
     "url": "https://context.aideatext.ai"
   },
+  "metadata": {
+    "description": "Plugins de AIdeaText para Claude: conText, tutor socrático con grafo de ideas."
+  },
   "plugins": [
     {
       "name": "context-tutor",

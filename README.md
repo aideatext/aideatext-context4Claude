@@ -1,5 +1,7 @@
 # conText for Claude
 
+![conText icon](icon.png)
+
 Claude plugin for **conText**, the Socratic tutor by [AIdeaText](https://context.aideatext.ai).
 
 You share your own material (notes, a PDF, a text, a diagram, or a photo of an everyday object)
@@ -22,9 +24,16 @@ only when the person says so explicitly.
 
 ## Contents
 
-- [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json): plugin manifest.
-- [`skills/tutor-socratico/`](skills/tutor-socratico/SKILL.md): the conText method as a skill.
-- [`.claude-plugin/icon.png`](.claude-plugin/icon.png): plugin icon.
+- The plugin manifest, in the `.claude-plugin` folder.
+- [The tutor-socratico skill](skills/tutor-socratico/SKILL.md): the conText method as a skill.
+- The plugin icon, shown at the top of this page.
+
+## What it runs, sends and stores
+
+Nothing outside the conversation. The plugin is a single skill made of instructions: it has no
+commands, hooks, scripts, MCP servers or executables, it makes no network requests, and it does not
+read, write or keep any file or personal data. The graph of ideas lives only in the conversation,
+and Claude draws it as a Mermaid diagram when you ask for it.
 
 The conText web app lives in its own repository and is deployed at https://context.aideatext.ai.
 

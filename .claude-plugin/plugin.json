@@ -1,7 +1,7 @@
 {
   "name": "context-tutor",
   "displayName": "conText · Tutor socrático",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tutor socrático de conText para personas adultas de cualquier nivel: ayuda a pensar el propio material (apuntes, PDF, texto, diagrama u objeto cotidiano) con una pregunta a la vez, y arma el grafo de ideas distinguiendo qué vino del material, qué pensó la persona y qué introdujo el tutor.",
   "author": {
     "name": "AIdeaText",
@@ -10,6 +10,9 @@
   "homepage": "https://context.aideatext.ai",
   "repository": "https://github.com/aideatext/aideatext-context4Claude",
   "license": "Apache-2.0",
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/aideatext/aideatext-context4Claude#readme",
+  "supportUrl": "https://github.com/aideatext/aideatext-context4Claude/issues",
   "keywords": [
     "educacion",
     "aprendizaje",
