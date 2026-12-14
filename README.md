@@ -37,12 +37,10 @@ and Claude draws it as a Mermaid diagram when you ask for it.
 
 The conText web app lives in its own repository and is deployed at https://context.aideatext.ai.
 
-## Install in Claude Code
+## How to add it
 
-```
-/plugin marketplace add aideatext/aideatext-context4Claude
-/plugin install context-tutor@aideatext
-```
+Find **conText · Tutor socrático** in the plugin directory in Claude and add it from there. Then
+share your material and ask Claude to help you think it through.
 
 ## License
 
