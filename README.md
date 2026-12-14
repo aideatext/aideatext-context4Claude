@@ -35,12 +35,7 @@ commands, hooks, scripts, MCP servers or executables, it makes no network reques
 read, write or keep any file or personal data. The graph of ideas lives only in the conversation,
 and Claude draws it as a Mermaid diagram when you ask for it.
 
-The conText web app lives in its own repository and is deployed at https://context.aideatext.ai.
-
-## How to add it
-
-Find **conText · Tutor socrático** in the plugin directory in Claude and add it from there. Then
-share your material and ask Claude to help you think it through.
+The conText web app is a separate product by [AIdeaText](https://context.aideatext.ai).
 
 ## License
 
