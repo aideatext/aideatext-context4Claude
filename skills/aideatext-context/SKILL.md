@@ -80,26 +80,41 @@ panel con el grafo inicial. En cada turno siguiente, **actualiza ese mismo panel
 grafo (lo anterior más lo nuevo) antes de escribir tu respuesta en el chat. Usa siempre el mismo
 título, **«conText · Grafo de ideas»**, para que sea una sola pieza que se va actualizando.
 
-**Cómo** (si puedes crear artefactos o piezas interactivas): una página interactiva autocontenida,
-sin bibliotecas ni recursos externos, que dibuje un **grafo de red**, no un diagrama de cajas:
+**Cómo** (si puedes crear artefactos o piezas interactivas): usa la plantilla
+`plantilla-grafo.html`, que está junto a estas instrucciones. Ya dibuja el grafo de red igual que
+la app conText (disposición por fuerzas, color por origen, forma por tipo, arrastre, zoom,
+interruptor «Mis conexiones», leyenda y las cuatro tarjetas, que calcula sola).
 
-- Fondo papel cálido `#fbf8f3` y texto en tinta `#16202b`.
-- **Disposición por fuerzas**: los nodos se repelen, los enlaces los atraen como resortes y el
-  conjunto se acomoda solo en el centro. Las ideas conectadas quedan cerca; las sueltas, en la
-  orilla.
-- **Color por origen**, en el borde del nodo y en sus enlaces: material gris pizarra `#4e5a68`,
-  persona azul `#0b7ec5`, tutor rojo `#ae0025`. Relleno blanco.
-- **Forma por tipo**: concepto, círculo; afirmación, cuadrado; evidencia, rombo; ejemplo,
-  triángulo; pregunta, estrella de tres puntas.
-- Enlaces como líneas con flecha, del color de quien hizo la conexión; el nombre de la relación
-  aparece al pasar el cursor.
-- La etiqueta de cada nodo, debajo, en letra pequeña y legible.
-- Se puede **arrastrar** cada nodo y **acercar o alejar** con la rueda o los dedos.
-- Arriba, un interruptor **«Mis conexiones»** que deja solo los nodos y enlaces azules.
-- Abajo a la izquierda, la leyenda de los tres orígenes: «Del material», «Mis ideas», «Del tutor».
-- Debajo del grafo, cuatro tarjetas (ver §5).
-- Los datos del grafo (nodos y enlaces) van escritos dentro de la página, en un solo bloque, para
-  que actualizarla sea cambiar ese bloque.
+1. Lee la plantilla completa.
+2. Cópiala **tal cual** y cambia **solo** el bloque de datos (`<script type="application/json"
+   id="datos">`): todos los nodos y enlaces de la sesión, los de antes y los nuevos.
+3. Publícala como una página con el título «conText · Grafo de ideas». En los turnos siguientes,
+   actualiza esa misma página cambiando solo el bloque de datos.
+
+No reescribas el dibujo, no agregues bibliotecas ni recursos externos y no cambies los colores.
+El bloque de datos tiene esta forma:
+
+```json
+{
+  "nodos": [
+    { "k": "bandeja", "etiqueta": "Bandeja de CD", "tipo": "concepto", "origen": "material" },
+    { "k": "adaptan", "etiqueta": "La gente adapta los objetos", "tipo": "afirmacion", "origen": "persona" },
+    { "k": "riesgo", "etiqueta": "¿Qué riesgo tiene ese uso?", "tipo": "pregunta", "origen": "tutor" }
+  ],
+  "enlaces": [
+    { "de": "bandeja", "a": "adaptan", "relacion": "ejemplifica", "origen": "persona" },
+    { "de": "riesgo", "a": "adaptan", "relacion": "responde_a", "origen": "tutor" }
+  ]
+}
+```
+
+- `k`: clave corta y estable, sin espacios; la misma idea conserva su clave en todos los turnos.
+- `tipo`: concepto, afirmacion, evidencia, ejemplo o pregunta (sin tilde).
+- `origen`: material, persona o tutor.
+
+En el primer turno el grafo ya tiene que verse lleno: las 4 a 8 ideas del material (de la imagen,
+el texto o el PDF) **enlazadas entre sí**, más lo que la persona haya dicho en su primer mensaje.
+Un grafo sin enlaces no cuenta como grafo.
 
 En el chat no repitas el grafo: una línea basta si algo cambió mucho («Sumaste dos ideas tuyas»),
 y luego tu pregunta.
