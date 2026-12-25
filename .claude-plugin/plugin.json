@@ -1,8 +1,8 @@
 {
   "name": "context-tutor",
-  "displayName": "conText · Tutor socrático",
-  "version": "1.0.7",
-  "description": "Tutor socrático de conText para personas adultas de cualquier nivel: ayuda a pensar el propio material (apuntes, PDF, texto, diagrama u objeto cotidiano) con una pregunta a la vez, y arma el grafo de ideas distinguiendo qué vino del material, qué pensó la persona y qué introdujo el tutor.",
+  "displayName": "AIdeaText conText · Socratic tutor",
+  "version": "1.1.0",
+  "description": "AIdeaText conText, a Socratic tutor for adults at any level. Start with /aideatext-context, share your own material (notes, a PDF, a text, a diagram or a photo of an everyday object) and ask your first question. The tutor replies with one question at a time, and from the first turn a live idea graph in the side panel shows what came from the material, what you thought of and what the tutor brought in.",
   "author": {
     "name": "AIdeaText",
     "url": "https://context.aideatext.ai"
@@ -14,11 +14,12 @@
   "documentationUrl": "https://github.com/aideatext/aideatext-context4Claude#readme",
   "supportUrl": "https://github.com/aideatext/aideatext-context4Claude/issues",
   "keywords": [
-    "educacion",
-    "aprendizaje",
-    "tutor-socratico",
-    "grafo-de-ideas",
-    "pensamiento-critico",
-    "education"
+    "education",
+    "learning",
+    "socratic-tutor",
+    "idea-graph",
+    "critical-thinking",
+    "aideatext",
+    "context"
   ]
 }

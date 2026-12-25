@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>conText · Grafo de ideas</title>
+<title>AIdeaText conText · Idea graph</title>
 <style>
   :root { --papel:#fbf8f3; --panel:#f2eee6; --tinta:#16202b; --suave:#4e5a68; --borde:#e5dfd4;
           --azul:#0b7ec5; --rojo:#ae0025; }
@@ -23,7 +23,7 @@
   .vacio[hidden] { display:none; }
   .leyenda { position:absolute; left:8px; bottom:8px; display:flex; gap:6px; flex-wrap:wrap;
              font-size:11px; pointer-events:none; }
-  .leyenda span { display:flex; align-items:center; gap:5px; background:rgba(251,248,243,.92);
+  .leyenda > span { display:flex; align-items:center; gap:5px; background:rgba(251,248,243,.92);
                   border:1px solid var(--borde); border-radius:999px; padding:2px 8px; }
   .punto { width:8px; height:8px; border-radius:50%; display:inline-block; }
   .zoom { position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:4px; }
@@ -43,48 +43,63 @@
 <body>
 <div class="marco">
   <div class="cabeza">
-    <h1>conText · Grafo de ideas</h1>
-    <label class="interruptor"><input type="checkbox" id="mias"> Mis conexiones</label>
+    <h1 data-t="title">AIdeaText conText · Idea graph</h1>
+    <label class="interruptor"><input type="checkbox" id="mias"> <span data-t="mine">My connections</span></label>
   </div>
   <div class="lienzo" id="lienzo">
-    <div class="vacio" id="vacio" hidden>Comparte tu material y conversa: aquí verás tus ideas conectarse.</div>
-    <div class="zoom"><button id="mas" title="Acercar">+</button><button id="menos" title="Alejar">−</button><button id="centrar" title="Encuadrar">⤢</button></div>
+    <div class="vacio" id="vacio" hidden data-t="empty">Share your material and talk it through: your ideas will connect here.</div>
+    <div class="zoom"><button id="mas">+</button><button id="menos">−</button><button id="centrar">⤢</button></div>
     <div class="leyenda">
-      <span><i class="punto" data-o="material"></i>Del material</span>
-      <span><i class="punto" data-o="persona"></i>Mis ideas</span>
-      <span><i class="punto" data-o="tutor"></i>Del tutor</span>
+      <span><i class="punto" data-o="material"></i><span data-t="material">From the material</span></span>
+      <span><i class="punto" data-o="persona"></i><span data-t="persona">My ideas</span></span>
+      <span><i class="punto" data-o="tutor"></i><span data-t="tutor">From the tutor</span></span>
     </div>
   </div>
   <div class="tarjetas">
-    <div class="tarjeta"><b id="t-mias">0</b><small>ideas que conectaste tú</small></div>
-    <div class="tarjeta"><b id="t-enlaces">0</b><small>conexiones entre ideas</small></div>
-    <div class="tarjeta"><b id="t-central" class="frase">—</b><small>la idea que más conecta</small></div>
-    <div class="tarjeta"><b id="t-sueltas">0%</b><small>ideas aún sueltas</small></div>
+    <div class="tarjeta"><b id="t-mias">0</b><small data-t="tMine">ideas you connected</small></div>
+    <div class="tarjeta"><b id="t-enlaces">0</b><small data-t="tLinks">connections between ideas</small></div>
+    <div class="tarjeta"><b id="t-central" class="frase">—</b><small data-t="tCentral">the most connected idea</small></div>
+    <div class="tarjeta"><b id="t-sueltas">0%</b><small data-t="tLoose">ideas still unconnected</small></div>
   </div>
 </div>
 
 <!--
-  DATOS DEL GRAFO. Es lo único que se cambia en cada turno: el bloque completo,
-  con todos los nodos y enlaces de la sesión (los de antes y los nuevos).
-  - nodos: k (clave corta y estable, sin espacios), etiqueta (1 a 5 palabras),
-    tipo (concepto | afirmacion | evidencia | ejemplo | pregunta),
-    origen (material | persona | tutor)
-  - enlaces: de, a (claves de nodos), relacion (apoya | contradice | causa |
-    ejemplifica | se_relaciona_con | responde_a), origen (quien hizo la conexión)
+  GRAPH DATA. This is the only thing that changes each turn: the whole block,
+  with every node and link of the session (earlier ones and new ones).
+  - lang: "en" or "es", the language of the conversation (sets the labels).
+  - nodes: key (short, stable, no spaces), label (1 to 5 words),
+    type (concept | claim | evidence | example | question),
+    origin (material | person | tutor)
+  - links: from, to (node keys), relation (supports | contradicts | causes |
+    exemplifies | relates_to | answers), origin (who made the connection)
 -->
 <script type="application/json" id="datos">
 {
-  "nodos": [],
-  "enlaces": []
+  "lang": "en",
+  "nodes": [],
+  "links": []
 }
 </script>
 
 <script>
 (function () {
   var COLOR = { material: "#4e5a68", persona: "#0b7ec5", tutor: "#ae0025" };
-  var NOMBRE_ORIGEN = { material: "Del material", persona: "Mis ideas", tutor: "Del tutor" };
-  var NOMBRE_TIPO = { concepto: "concepto", afirmacion: "afirmación", evidencia: "evidencia",
-                      ejemplo: "ejemplo", pregunta: "pregunta" };
+  var TXT = {
+    en: { title: "AIdeaText conText · Idea graph", mine: "My connections", empty: "Share your material and talk it through: your ideas will connect here.",
+          material: "From the material", persona: "My ideas", tutor: "From the tutor",
+          tMine: "ideas you connected", tLinks: "connections between ideas", tCentral: "the most connected idea", tLoose: "ideas still unconnected",
+          zin: "Zoom in", zout: "Zoom out", fit: "Fit to view",
+          tipos: { concepto: "concept", afirmacion: "claim", evidencia: "evidence", ejemplo: "example", pregunta: "question" } },
+    es: { title: "AIdeaText conText · Grafo de ideas", mine: "Mis conexiones", empty: "Comparte tu material y conversa: aquí verás tus ideas conectarse.",
+          material: "Del material", persona: "Mis ideas", tutor: "Del tutor",
+          tMine: "ideas que conectaste tú", tLinks: "conexiones entre ideas", tCentral: "la idea que más conecta", tLoose: "ideas aún sueltas",
+          zin: "Acercar", zout: "Alejar", fit: "Encuadrar",
+          tipos: { concepto: "concepto", afirmacion: "afirmación", evidencia: "evidencia", ejemplo: "ejemplo", pregunta: "pregunta" } }
+  };
+  // English and Spanish values are both accepted; inside, everything is kept in one vocabulary.
+  var TIPO = { concept: "concepto", claim: "afirmacion", evidence: "evidencia", example: "ejemplo", question: "pregunta" };
+  var REL = { supports: "supports", contradicts: "contradicts", causes: "causes", exemplifies: "exemplifies", relates_to: "relates to", answers: "answers",
+              apoya: "apoya", contradice: "contradice", causa: "causa", ejemplifica: "ejemplifica", se_relaciona_con: "se relaciona con", responde_a: "responde a" };
   var R = 20;
 
   function sinAcentos(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
@@ -112,14 +127,28 @@
 
   var crudo = {};
   try { crudo = JSON.parse(document.getElementById("datos").textContent || "{}"); } catch (e) { crudo = {}; }
-  var origenOk = function (o) { o = sinAcentos(o); return o === "estudiante" ? "persona" : (COLOR[o] ? o : "material"); };
-  var nodos = (crudo.nodos || []).filter(function (n) { return n && n["k"] != null; }).map(function (n, i) {
-    return { k: String(n["k"]), etiqueta: String(n.etiqueta || n["k"]), tipo: sinAcentos(n.tipo || "concepto"), origen: origenOk(n.origen), i: i };
-  });
+  var L = TXT[crudo["lang"] === "es" ? "es" : "en"];
+  document.documentElement.setAttribute("lang", crudo["lang"] === "es" ? "es" : "en");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = L[el.getAttribute("data-t")]; });
+  document.title = L.title;
+  document.getElementById("mas").setAttribute("title", L.zin);
+  document.getElementById("menos").setAttribute("title", L.zout);
+  document.getElementById("centrar").setAttribute("title", L.fit);
+  var origenOk = function (o) { o = sinAcentos(o); return (o === "estudiante" || o === "person") ? "persona" : (COLOR[o] ? o : "material"); };
+  var tipoOk = function (t) { t = sinAcentos(t || "concept"); return TIPO[t] || t; };
+  var nodos = (crudo["nodes"] || crudo["nodos"] || []).map(function (n, i) {
+    var k = n ? (n["key"] != null ? n["key"] : n["k"]) : null;
+    return k == null ? null : { k: String(k), etiqueta: String(n["label"] || n["etiqueta"] || k), tipo: tipoOk(n["type"] || n["tipo"]), origen: origenOk(n["origin"] || n["origen"]), i: i };
+  }).filter(Boolean);
   var porClave = {};
   nodos.forEach(function (n) { porClave[n.k] = n; });
-  var enlaces = (crudo.enlaces || []).filter(function (e) { return e && porClave[e.de] && porClave[e.a] && e.de !== e.a; })
-    .map(function (e) { return { de: porClave[e.de], a: porClave[e.a], relacion: String(e.relacion || "se_relaciona_con").replace(/_/g, " "), origen: origenOk(e.origen) }; });
+  var enlaces = (crudo["links"] || crudo["enlaces"] || []).map(function (e) {
+    if (!e) return null;
+    var de = porClave[e["from"] != null ? e["from"] : e["de"]], a = porClave[e["to"] != null ? e["to"] : e["a"]];
+    if (!de || !a || de === a) return null;
+    var rel = String(e["relation"] || e["relacion"] || "relates_to");
+    return { de: de, a: a, relacion: REL[rel] || rel.replace(/_/g, " "), origen: origenOk(e["origin"] || e["origen"]) };
+  }).filter(Boolean);
 
   // Indicadores, calculados de los datos: no dependen de que nadie los cuente a mano.
   var grado = {};
@@ -147,7 +176,7 @@
   var htmlNodos = nodos.map(function (n, j) {
     return '<g class="nodo" data-n="' + j + '"><path d="' + forma(n.tipo) + '" fill="#fff" stroke="' + COLOR[n.origen] + '" stroke-width="2.6"/>' +
       '<text class="etiqueta" text-anchor="middle" dy="' + (R + 15) + '">' + esc(corta(n.etiqueta)) + '</text>' +
-      '<title>' + esc(n.etiqueta + "\n" + (NOMBRE_TIPO[n.tipo] || n.tipo) + " · " + NOMBRE_ORIGEN[n.origen]) + '</title></g>';
+      '<title>' + esc(n.etiqueta + "\n" + (L.tipos[n.tipo] || n.tipo) + " · " + L[n.origen]) + '</title></g>';
   }).join("");
   var contenedor = document.createElement("div");
   contenedor.innerHTML = '<svg id="grafo"><defs>' + defs + '</defs><g id="vista">' + htmlEnlaces + htmlNodos + '</g></svg>';

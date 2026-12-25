@@ -5,13 +5,13 @@
     "url": "https://context.aideatext.ai"
   },
   "metadata": {
-    "description": "Plugins de AIdeaText para Claude: conText, tutor socrático con grafo de ideas."
+    "description": "AIdeaText plugins for Claude: AIdeaText conText, a Socratic tutor with a live idea graph."
   },
   "plugins": [
     {
       "name": "context-tutor",
       "source": "./",
-      "description": "Tutor socrático con grafo de ideas: material, persona y tutor, cada uno con su color."
+      "description": "AIdeaText conText: a Socratic tutor with a live idea graph that colors what came from the material, from you and from the tutor."
     }
   ]
 }
