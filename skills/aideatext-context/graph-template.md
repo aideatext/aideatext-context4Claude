@@ -1,3 +1,8 @@
+# AIdeaText conText · graph page template
+
+The page that draws the idea graph in the side panel. Copy everything inside the `html` block below, as is, and change only the data block (`<script type="application/json" id="datos">`). See SKILL.md, section 4.
+
+````html
 <!doctype html>
 <html lang="en">
 <head>
@@ -291,3 +296,4 @@
 </script>
 </body>
 </html>
+````

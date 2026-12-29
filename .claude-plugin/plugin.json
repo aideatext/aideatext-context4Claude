@@ -1,7 +1,7 @@
 {
   "name": "context-tutor",
   "displayName": "AIdeaText conText · Socratic tutor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "AIdeaText conText, a Socratic tutor for adults at any level. Start with /aideatext-context, share your own material (notes, a PDF, a text, a diagram or a photo of an everyday object) and ask your first question. The tutor replies with one question at a time, and from the first turn a live idea graph in the side panel shows what came from the material, what you thought of and what the tutor brought in.",
   "author": {
     "name": "AIdeaText",

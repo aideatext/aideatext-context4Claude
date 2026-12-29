@@ -83,11 +83,11 @@ the panel with the first graph. On every following turn, **update that same pane
 graph (what was there plus what is new) before writing your reply in the chat.
 
 **How** (if you can create artifacts or interactive pages): use the template
-`graph-template.html`, which sits next to these instructions. It already draws the network graph
+`graph-template.md`, which sits next to these instructions: the page is the `html` block inside it. It already draws the network graph
 like the conText web app: force-directed layout, color by origin, shape by type, dragging, zoom,
 the "My connections" switch, the legend and the four indicator cards, which it computes itself.
 
-1. Read the whole template.
+1. Read the whole template and take the `html` block from it.
 2. Copy it **as is** and change **only** the data block (`<script type="application/json"
    id="datos">`): every node and link of the session, earlier ones and new ones.
 3. Publish it as a page titled "AIdeaText conText · Idea graph". On later turns, update that same
